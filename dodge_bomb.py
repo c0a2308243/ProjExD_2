@@ -63,6 +63,27 @@ def init_bb_imgs() -> tuple[list[pg.Surface], list[int]]:
     return bb_imgs, bb_accs
 
 
+def get_kk_imgs() -> dict[tuple[int, int], pg.Surface]:
+    """
+    移動方向に対応する画像の辞書を作成する
+    戻り値：こうかとん画像の辞書
+    """
+    img = pg.image.load("fig/3.png")
+    img = pg.transform.flip(img, True, False)
+    kk_dict = {
+        (0, 0): pg.transform.rotozoom(img, 0, 0.9),
+        (5, 0): pg.transform.rotozoom(img, 0, 0.9),
+        (5, -5): pg.transform.rotozoom(img, 45, 0.9),
+        (0, -5): pg.transform.rotozoom(img, 90, 0.9),
+        (-5, -5): pg.transform.rotozoom(img, 135, 0.9),
+        (-5, 0): pg.transform.rotozoom(img, 180, 0.9),
+        (-5, 5): pg.transform.rotozoom(img, 225, 0.9),
+        (0, 5): pg.transform.rotozoom(img, 270, 0.9),
+        (5, 5): pg.transform.rotozoom(img, 315, 0.9)
+    }
+    return kk_dict
+
+
 def main():
     pg.display.set_caption("逃げろ！こうかとん")
     screen = pg.display.set_mode((WIDTH, HEIGHT))
@@ -70,6 +91,7 @@ def main():
     kk_img = pg.transform.rotozoom(pg.image.load("fig/3.png"), 0, 0.9)
     kk_rct = kk_img.get_rect()
     kk_rct.center = 300, 200
+    kk_imgs = get_kk_imgs()
     # 爆弾の作成
     bb_imgs, bb_accs = init_bb_imgs()
     bb_img = bb_imgs[0]
@@ -93,6 +115,7 @@ def main():
         kk_rct.move_ip(sum_mv)
         if check_bound(kk_rct) != (True, True):
             kk_rct.move_ip(-sum_mv[0], -sum_mv[1])
+        kk_img = kk_imgs[tuple(sum_mv)]
         screen.blit(kk_img, kk_rct)
         idx = min(tmr//500, 9)
         bb_img = bb_imgs[idx]
