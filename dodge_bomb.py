@@ -1,6 +1,8 @@
 import os
 import random
 import sys
+import time
+
 import pygame as pg
 
 
@@ -25,6 +27,24 @@ def check_bound(obj_rct: pg.Rect) -> tuple[bool, bool]:
     if obj_rct.top < 0 or HEIGHT < obj_rct.bottom:
         tate = False
     return yoko, tate
+
+
+def gameover(screen: pg.Surface) -> None:
+    """
+    ゲームオーバー画面を5秒間表示する
+    引数：スクリーンSurface
+    """
+    black = pg.Surface((WIDTH, HEIGHT))
+    black.set_alpha(200)
+    font = pg.font.Font(None, 80)
+    txt = font.render("Game Over", True, (255, 255, 255))
+    black.blit(txt, (400, 280))
+    kk_img = pg.image.load("fig/8.png")
+    black.blit(kk_img, (320, 280))
+    black.blit(kk_img, (730, 280))
+    screen.blit(black, (0, 0))
+    pg.display.update()
+    time.sleep(5)
 
 
 def main():
@@ -67,6 +87,7 @@ def main():
             vy *= -1
         screen.blit(bb_img, bb_rct)
         if kk_rct.colliderect(bb_rct):
+            gameover(screen)
             return
         pg.display.update()
         tmr += 1
