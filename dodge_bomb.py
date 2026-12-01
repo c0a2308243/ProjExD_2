@@ -17,7 +17,7 @@ DELTA = {
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 
 
-def check_bound(obj_rct: pg.Rect) -> tuple[bool, bool]:
+def check_bound(obj_rct: pg.Rect) -> tuple[bool, bool]:#練習問題3:画面外判定
     """
     引数：こうかとんRectか爆弾Rect
     戻り値：横方向と縦方向の判定結果
@@ -30,7 +30,7 @@ def check_bound(obj_rct: pg.Rect) -> tuple[bool, bool]:
     return yoko, tate
 
 
-def gameover(screen: pg.Surface) -> None:
+def gameover(screen: pg.Surface) -> None:#追加機能1:ゲームオーバー画面
     """
     ゲームオーバー画面を5秒間表示する
     引数：スクリーンSurface
@@ -48,7 +48,7 @@ def gameover(screen: pg.Surface) -> None:
     time.sleep(5)
 
 
-def init_bb_imgs() -> tuple[list[pg.Surface], list[int]]:
+def init_bb_imgs() -> tuple[list[pg.Surface], list[int]]:#追加機能2:爆弾の拡大と加速
     """
     爆弾の画像と加速度のリストを作成する
     戻り値：爆弾画像リストと加速度リスト
@@ -64,7 +64,7 @@ def init_bb_imgs() -> tuple[list[pg.Surface], list[int]]:
     return bb_imgs, bb_accs
 
 
-def get_kk_imgs() -> dict[tuple[int, int], pg.Surface]:
+def get_kk_imgs() -> dict[tuple[int, int], pg.Surface]:#追加機能3:移動方向のよる画像の切り替え
     """
     移動方向に対応する画像の辞書を作成する
     戻り値：こうかとん画像の辞書
@@ -85,10 +85,10 @@ def get_kk_imgs() -> dict[tuple[int, int], pg.Surface]:
     return kk_dict
 
 
-def calc_orientation(org: pg.Rect, dst: pg.Rect,
+def calc_orientation(org: pg.Rect, dst: pg.Rect,#追加機能4:追従型爆弾
                      current_xy: tuple[float, float]) -> tuple[float, float]:
     """
-    爆弾がこうかとんに向かう方向を計算する
+    爆弾がこうSかとんに向かう方向を計算する
     引数：爆弾Rect、こうかとんRect、現在の移動方向
     戻り値：移動方向のタプル
     """
