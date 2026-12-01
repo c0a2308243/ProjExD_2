@@ -1,3 +1,4 @@
+import math
 import os
 import random
 import sys
@@ -84,6 +85,23 @@ def get_kk_imgs() -> dict[tuple[int, int], pg.Surface]:
     return kk_dict
 
 
+def calc_orientation(org: pg.Rect, dst: pg.Rect,
+                     current_xy: tuple[float, float]) -> tuple[float, float]:
+    """
+    爆弾がこうかとんに向かう方向を計算する
+    引数：爆弾Rect、こうかとんRect、現在の移動方向
+    戻り値：移動方向のタプル
+    """
+    dx = dst.centerx - org.centerx
+    dy = dst.centery - org.centery
+    norm = math.sqrt(dx**2 + dy**2)
+
+    if norm < 300:
+        return current_xy
+
+    return dx / norm * math.sqrt(50), dy / norm * math.sqrt(50)
+
+
 def main():
     pg.display.set_caption("逃げろ！こうかとん")
     screen = pg.display.set_mode((WIDTH, HEIGHT))
@@ -121,7 +139,8 @@ def main():
         bb_img = bb_imgs[idx]
         bb_rct.width = bb_img.get_rect().width
         bb_rct.height = bb_img.get_rect().height
-
+        vx, vy = calc_orientation(bb_rct, kk_rct, (vx, vy))
+        
         avx = vx * bb_accs[idx]
         avy = vy * bb_accs[idx]
         bb_rct.move_ip(avx, avy)
